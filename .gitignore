@@ -1,0 +1,14 @@
+# çalışma zamanı verisi (kullanıcı analizleri)
+data/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# editör / işletim sistemi
+.vscode/
+.idea/
+.DS_Store

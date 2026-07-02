@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hakkında · ihatedocumentation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">ihatedocumentation</a>
+    <div class="spacer"></div>
+    <a class="btn" href="{{ url_for('index') }}">← Ana sayfa</a>
+  </div>
+
+  <div class="page">
+    <h1>Hakkında</h1>
+    <p class="lead">Bu sayfayı daha sonra kendinle ilgili bilgilerle dolduracaksın.</p>
+
+    <div class="prose">
+      <p>
+        <strong>ihatedocumentation</strong>, süreç analistlerini kilometrelerce
+        ekran görüntüsü ve el yazısı adım anlatımından kurtarmak için tasarlandı.
+        Fikir basit: süreci bir diyagramla anlat, gerisini araç halletsin.
+      </p>
+
+      <h2>Nasıl çalışır?</h2>
+      <ol>
+        <li>Kareli tuvalde bir süreç diyagramı çizersin (başlangıç, işlem, karar, bitiş).</li>
+        <li>Düğümleri oklarla birbirine bağlar, karar dallarına etiket verirsin.</li>
+        <li>Tek tıkla, bu diyagram <em>ekran görüntüsü değil</em>, gerçek bir
+            adım adım süreç dokümanı olarak PDF'e dönüşür.</li>
+      </ol>
+
+      <h2>Geliştirici</h2>
+      <p>
+        <!-- Buraya kendi bilgilerini ekle: adın, rolün, iletişim, GitHub, vb. -->
+        Bu alan senin için ayrıldı. Adını, rolünü ve bağlantılarını buraya yazabilirsin.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

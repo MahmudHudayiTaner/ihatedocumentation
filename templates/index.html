@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ihatedocumentation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hero">
+    <div class="logo">ihatedocumentation</div>
+    <h1>Diyagram çiz, dokümanı bırak bize.</h1>
+    <p>
+      Otomasyon süreçlerinizi bir diyagrama dökün; ekran görüntüleriyle,
+      uzun anlatımlarla boğuşmadan tek tıkla adım adım bir süreç analiz
+      PDF'ine dönüştürün.
+    </p>
+
+    <div class="cards">
+      <a class="card" href="{{ url_for('editor') }}">
+        <span class="icon">✏️</span>
+        <h3>Yeni Analiz</h3>
+        <span>Boş bir kareli tuvalde yeni bir süreç diyagramı oluşturun.</span>
+      </a>
+
+      <a class="card" href="{{ url_for('analyses_page') }}">
+        <span class="icon">📁</span>
+        <h3>Analizlerim</h3>
+        <span>Daha önce kaydettiğiniz analizleri açın, düzenleyin veya silin.</span>
+      </a>
+
+      <a class="card" href="{{ url_for('about_page') }}">
+        <span class="icon">ℹ️</span>
+        <h3>Hakkında</h3>
+        <span>Bu araç nedir, nasıl çalışır ve arkasında kim var?</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

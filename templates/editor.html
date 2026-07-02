@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeni Analiz · ihatedocumentation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">ihatedocumentation</a>
+    <input class="name" id="analysisName" placeholder="Analiz adı..." value="">
+    <div class="spacer"></div>
+    <button class="btn" id="btnSave">💾 Kaydet</button>
+    <button class="btn btn-primary" id="btnPdf">📄 PDF'e Dönüştür</button>
+  </div>
+
+  <div class="editor-wrap">
+    <aside class="palette">
+      <h4>Düğüm ekle</h4>
+      <div class="pal-item" data-type="start"><span class="pal-dot start"></span> Başlangıç</div>
+      <div class="pal-item" data-type="process"><span class="pal-dot process"></span> İşlem</div>
+      <div class="pal-item" data-type="decision"><span class="pal-dot decision"></span> Karar</div>
+      <div class="pal-item" data-type="io"><span class="pal-dot io"></span> Girdi / Çıktı</div>
+      <div class="pal-item" data-type="end"><span class="pal-dot end"></span> Bitiş</div>
+
+      <div class="hint">
+        <strong>İpuçları</strong><br>
+        • Düğümü sürükleyerek taşı.<br>
+        • Bağlamak için alttaki <b>→</b> noktasından hedef düğüme sürükle.<br>
+        • Karar düğümünde <b style="color:var(--start)">E</b> = Evet,
+          <b style="color:var(--end)">H</b> = Hayır dalı; etiket otomatik yazılır.<br>
+        • Ok, düğümlerin konumuna göre en uygun kenardan otomatik çizilir —
+          dikey (piramit) veya yatay akış kurabilirsin.<br>
+        • Normal düğümden tek çıkış olur; yeni bağlantı eskisinin yerine geçer.<br>
+        • Metni değiştirmek için çift tıkla.<br>
+        • Silmek için düğüme/oka tıkla, sonra <kbd>Delete</kbd>.<br>
+        • Düğüm seçiliyken <kbd>Ctrl+V</kbd> ile ekran görüntüsü yapıştır.
+      </div>
+    </aside>
+
+    <div class="canvas-outer" id="canvasOuter">
+      <div id="canvas">
+        <svg id="edges">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+                    markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"></path>
+            </marker>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <aside class="inspector" id="inspector">
+      <div id="inspEmpty" class="insp-empty">
+        Bir düğüm veya ok seçtiğinde ayrıntıları burada düzenleyebilirsin.
+      </div>
+
+      <div id="inspNode" style="display:none">
+        <h4>Düğüm</h4>
+        <label>Tür</label>
+        <select id="inspType">
+          <option value="start">Başlangıç</option>
+          <option value="process">İşlem</option>
+          <option value="decision">Karar</option>
+          <option value="io">Girdi / Çıktı</option>
+          <option value="end">Bitiş</option>
+        </select>
+
+        <label>Başlık</label>
+        <input type="text" id="inspTitle" placeholder="Adım başlığı">
+
+        <label>Detay / açıklama <span class="muted">(PDF'e yazılır)</span></label>
+        <textarea id="inspDetail" rows="4"
+          placeholder="Bu adımda tam olarak ne yapılıyor? Girdi, sistem, sorumlu, çıkış koşulu..."></textarea>
+
+        <label>Ekran görüntüsü</label>
+        <div id="inspShotZone" class="shot-zone" tabindex="0">
+          <div class="shot-hint">Bu düğüm seçiliyken <b>Ctrl + V</b> ile ekran görüntüsü yapıştır.</div>
+        </div>
+
+        <button class="btn btn-danger" id="inspDelNode" style="margin-top:14px;width:100%">Düğümü sil</button>
+      </div>
+
+      <div id="inspEdge" style="display:none">
+        <h4>Ok / Bağlantı</h4>
+        <label>Etiket / koşul <span class="muted">(ör. Evet, Hayır)</span></label>
+        <input type="text" id="inspLabel" placeholder="Koşul...">
+        <div class="quick-labels">
+          <button class="btn tiny" data-lbl="Evet">Evet</button>
+          <button class="btn tiny" data-lbl="Hayır">Hayır</button>
+          <button class="btn tiny" data-lbl="">Temizle</button>
+        </div>
+        <p class="muted" style="margin-top:10px;font-size:12.5px;line-height:1.5">
+          Bir oku daha eski bir adıma bağlarsan bu bir <b>döngü</b> olur ve PDF'te
+          "geri dön" olarak yazılır. Döngüye mutlaka bir çıkış koşulu etiketi ver.
+        </p>
+        <button class="btn btn-danger" id="inspDelEdge" style="margin-top:10px;width:100%">Oku sil</button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    window.__ANALYSIS_ID__ = "{{ analysis_id }}";
+  </script>
+  <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>

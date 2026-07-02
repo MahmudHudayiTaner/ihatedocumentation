@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analizlerim · ihatedocumentation</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">ihatedocumentation</a>
+    <div class="spacer"></div>
+    <a class="btn" href="{{ url_for('index') }}">← Ana sayfa</a>
+    <a class="btn btn-primary" href="{{ url_for('editor') }}">+ Yeni Analiz</a>
+  </div>
+
+  <div class="page">
+    <h1>Analizlerim</h1>
+    <p class="lead">Kaydedilmiş süreç analizleriniz burada listelenir.</p>
+    <div id="list" class="analysis-list"></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    function fmtDate(iso) {
+      if (!iso) return "";
+      try {
+        const d = new Date(iso);
+        return d.toLocaleDateString("tr-TR") + " " +
+               d.toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit"});
+      } catch { return iso; }
+    }
+
+    function toast(msg, type) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.className = "toast show " + (type || "");
+      setTimeout(() => t.className = "toast", 2600);
+    }
+
+    async function load() {
+      const res = await fetch("/api/analyses");
+      const items = await res.json();
+      const list = document.getElementById("list");
+
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">Henüz analiz yok.<br>
+          <a class="btn btn-primary" style="margin-top:14px" href="/editor">İlk analizini oluştur</a></div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      for (const it of items) {
+        const el = document.createElement("div");
+        el.className = "analysis-item";
+        el.innerHTML = `
+          <div class="meta">
+            <strong></strong>
+            <small>${it.node_count} düğüm · Güncelleme: ${fmtDate(it.updated_at)}</small>
+          </div>
+          <a class="btn btn-primary" href="/editor/${it.id}">Aç</a>
+          <button class="btn btn-danger" data-id="${it.id}">Sil</button>`;
+        el.querySelector("strong").textContent = it.name;
+        el.querySelector(".btn-danger").addEventListener("click", () => del(it.id, it.name));
+        list.appendChild(el);
+      }
+    }
+
+    async function del(id, name) {
+      if (!confirm(`"${name}" analizini silmek istediğinize emin misiniz?`)) return;
+      const res = await fetch("/api/analyses/" + id, { method: "DELETE" });
+      if (res.ok) { toast("Silindi", "success"); load(); }
+      else toast("Silinemedi", "error");
+    }
+
+    load();
+  </script>
+</body>
+</html>
